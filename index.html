@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Gift Selection</title>
+  <style>
+    body {
+      background-color: #ffc0cb;
+      font-family: Arial, Helvetica, sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px 40px;
+      border-radius: 16px;
+      max-width: 540px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 14px;
+      color: #555;
+    }
+    .options {
+      text-align: left;
+      margin-top: 20px;
+    }
+    .options label {
+      display: block;
+      margin: 10px 0;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button {
+      margin-top: 25px;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      background-color: #ff4f8b;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e83e75;
+    }
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 10s linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0.8; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body onclick="playMusic()">
+  <audio id="bgm" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4c4fd66b4a.mp3?filename=romantic-piano-112191.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>
+      Hi Vishal, since you would never ask, I am making it easy for you.<br><br>
+      For us!! 💖<br><br>
+      Choose my Valentine gift
+    </h1>
+    <p>(Choose maximum 2 options)</p>
+
+    <div class="options">
+      <label><input type="checkbox" name="gift" value="Apple headphones" onclick="limitSelection(this)"> Apple headphones</label>
+      <label><input type="checkbox" name="gift" value="Trip to Finland" onclick="limitSelection(this)"> Trip to Finland</label>
+      <label><input type="checkbox" name="gift" value="Trip to Poland" onclick="limitSelection(this)"> Trip to Poland</label>
+      <label><input type="checkbox" name="gift" value="Tattoo of K" onclick="limitSelection(this)"> Tattoo of "K"</label>
+      <label><input type="checkbox" name="gift" value="All the above" onclick="limitSelection(this)"> All the above</label>
+    </div>
+
+    <button onclick="submitChoice()">Submit 🌙</button>
+  </div>
+
+  <script>
+    function limitSelection(cb) {
+      const checked = document.querySelectorAll('input[name="gift"]:checked');
+      if (checked.length > 2) {
+        cb.checked = false;
+        alert('Maximum 2 choices only sir ✌️');
+      }
+    }
+
+    function submitChoice() {
+      const checked = document.querySelectorAll('input[name="gift"]:checked');
+      if (checked.length == 0) {
+        alert('Choose at least one option please 😌');
+        return;
+      }
+      let gifts = [];
+      checked.forEach(c => gifts.push(c.value));
+      const msg = encodeURIComponent(
+        'you did great, so here let me know how can we proceed further\nSelected gifts: ' + gifts.join(', ')
+      );
+      window.open('https://wa.me/919480411228?text=' + msg, '_blank');
+    }
+
+    function playMusic() {
+      const audio = document.getElementById('bgm');
+      if(audio.paused){ audio.play(); }
+    }
+
+    // Floating hearts
+    for(let i = 0; i < 20; i++){
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (6 + Math.random() * 6) + 's';
+      document.body.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
